@@ -1,0 +1,10 @@
+# Bibliothèques du projet Data Job
+# (les versions exactes seront figées en fin de projet avec : pip freeze > requirements.txt)
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
+xgboost
+streamlit
+ipykernel
