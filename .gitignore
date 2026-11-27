@@ -1,0 +1,18 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Données brutes : trop lourdes et propriété de Kaggle -> à télécharger (voir README)
+data/raw/*.csv
+
+# Fichiers système / éditeur
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Matériel de cours personnel (non publié)
+_apprentissage/
