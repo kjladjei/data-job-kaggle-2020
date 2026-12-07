@@ -1,0 +1,48 @@
+﻿code,question,type,nb_colonnes,taux_reponse_pct
+Q1,What is your age (# years)?,choix unique,1,100.0
+Q10,Which of the following hosted notebook products do you use on a regular basis?  (Select all that apply),choix multiples,14,59.5
+Q11,What type of computing platform do you use most often for your data science projects?,choix unique,1,83.5
+Q12,Which types of specialized hardware do you use on a regular basis?  (Select all that apply),choix multiples,4,45.0
+Q13,Approximately how many times have you used a TPU (tensor processing unit)?,choix unique,1,83.7
+Q14,What data visualization libraries or tools do you use on a regular basis?  (Select all that apply),choix multiples,12,72.8
+Q15,For how many years have you used machine learning methods?,choix unique,1,81.7
+Q16,Which of the following machine learning frameworks do you use on a regular basis? (Select all that apply),choix multiples,16,64.5
+Q17,Which of the following ML algorithms do you use on a regular basis? (Select all that apply):,choix multiples,12,65.7
+Q18,Which categories of computer vision methods do you use on a regular basis?  (Select all that apply),choix multiples,7,23.8
+Q19,Which of the following natural language processing (NLP) methods do you use on a regular basis?  (Select all that apply),choix multiples,6,14.1
+Q2,What is your gender?,choix unique,1,100.0
+Q20,What is the size of the company where you are employed?,choix unique,1,56.9
+Q21,Approximately how many individuals are responsible for data science workloads at your place of business?,choix unique,1,56.3
+Q22,Does your current employer incorporate machine learning methods into their business?,choix unique,1,55.6
+Q23,Select any activities that make up an important part of your role at work: (Select all that apply),choix multiples,8,54.4
+Q24,What is your current yearly compensation (approximate $USD)?,choix unique,1,53.5
+Q25,Approximately how much money have you (or your team) spent on machine learning and/or cloud computing services at home (or at work) in the past 5 years (approximate $USD)?,choix unique,1,52.8
+Q26_A,Which of the following cloud computing platforms do you use on a regular basis? (Select all that apply),choix multiples,12,25.2
+Q26_B,Which of the following cloud computing platforms do you hope to become more familiar with in the next 2 years?,choix multiples,12,38.0
+Q27_A,Do you use any of the following cloud computing products on a regular basis? (Select all that apply),choix multiples,12,22.7
+Q27_B,"In the next 2 years, do you hope to become more familiar with any of these specific cloud computing products? (Select all that apply)",choix multiples,12,30.2
+Q28_A,Do you use any of the following machine learning products on a regular basis? (Select all that apply),choix multiples,11,22.6
+Q28_B,"In the next 2 years, do you hope to become more familiar with any of these specific machine learning products? (Select all that apply)",choix multiples,11,27.6
+Q29_A,"Which of the following big data products (relational databases, data warehouses, data lakes, or similar) do you use on a regular basis? (Select all that apply)",choix multiples,18,26.4
+Q29_B,"Which of the following big data products (relational databases, data warehouses, data lakes, or similar) do you hope to become more familiar with in the next 2 years? (Select all that apply)",choix multiples,18,34.8
+Q3,In which country do you currently reside?,choix unique,1,100.0
+Q30,"Which of the following big data products (relational database, data warehouse, data lake, or similar) do you use most often?",choix unique,1,17.5
+Q31_A,Which of the following business intelligence tools do you use on a regular basis? (Select all that apply),choix multiples,15,18.3
+Q31_B,Which of the following business intelligence tools do you hope to become more familiar with in the next 2 years? (Select all that apply),choix multiples,15,29.4
+Q32,Which of the following business intelligence tools do you use most often?,choix unique,1,7.5
+Q33_A,Do you use any automated machine learning tools (or partial AutoML tools) on a regular basis?  (Select all that apply),choix multiples,8,33.4
+Q33_B,Which categories of automated machine learning tools (or partial AutoML tools) do you hope to become more familiar with in the next 2 years?  (Select all that apply),choix multiples,8,27.8
+Q34_A,Which of the following automated machine learning tools (or partial AutoML tools) do you use on a regular basis?  (Select all that apply),choix multiples,12,10.0
+Q34_B,Which specific automated machine learning tools (or partial AutoML tools) do you hope to become more familiar with in the next 2 years?  (Select all that apply),choix multiples,12,23.0
+Q35_A,Do you use any tools to help manage machine learning experiments? (Select all that apply),choix multiples,11,33.2
+Q35_B,"In the next 2 years, do you hope to become more familiar with any of these tools for managing ML experiments? (Select all that apply)",choix multiples,11,21.1
+Q36,Where do you publicly share or deploy your data analysis or machine learning applications? (Select all that apply),choix multiples,10,33.1
+Q37,On which platforms have you begun or completed data science courses? (Select all that apply),choix multiples,12,62.5
+Q38,What is the primary tool that you use at work or school to analyze data? (Include text response),choix unique,1,66.3
+Q39,Who/what are your favorite media sources that report on data science topics? (Select all that apply),choix multiples,12,62.2
+Q4,What is the highest level of formal education that you have attained or plan to attain within the next 2 years?,choix unique,1,97.7
+Q5,Select the title most similar to your current role (or most recent title if retired):,choix unique,1,96.2
+Q6,For how many years have you been writing code and/or programming?,choix unique,1,95.4
+Q7,What programming languages do you use on a regular basis? (Select all that apply),choix multiples,13,88.4
+Q8,What programming language would you recommend an aspiring data scientist to learn first?,choix unique,1,88.5
+Q9,Which of the following integrated development environments (IDE's) do you use on a regular basis?  (Select all that apply),choix multiples,12,85.8

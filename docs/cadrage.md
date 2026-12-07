@@ -63,20 +63,20 @@ Cette question se décompose en deux sous-questions :
 
 ## Comment je saurai que c'est réussi
 
-1. **Pipeline reproductible** : un `run_pipeline()` produit le même résultat à chaque
+1. **Pipeline reproductible** : `main.py` produit les mêmes résultats à chaque
    exécution sur les mêmes données brutes.
 2. **Analyse descriptive claire** : les graphiques radar et les distributions sont
    interprétables et documentés.
 3. **Modèle utile** : le meilleur modèle surpasse significativement la baseline
    (classe majoritaire) en F1 macro.
 4. **Pas de data leakage** : la colonne cible n'est jamais utilisée comme feature.
-5. **Code modulaire** : séparation claire entre `src/` (logique), `app/` (interface)
-   et `notebooks/` (exploration).
+5. **Parcours clair** : `main.py` exécute l'analyse, `app/` fournit l'interface et
+   `Les_parties/` contient les notebooks pédagogiques.
 
 ## Livrables
 
-1. **Modules Python** (`src/`) : preprocessing, visualization, modeling
-2. **Application Streamlit** (`app/`) : interface interactive avec 3 pages
-3. **Notebooks Jupyter** (`notebooks/`) : exploration pas à pas
+1. **Script Python** (`main.py`) : analyse, modélisation et production des rapports
+2. **Application Streamlit** (`app/`) : interface interactive avec 4 pages
+3. **Notebooks Jupyter** (`Les_parties/`) : exploration pas à pas
 4. **Rapport final** : synthèse des résultats et interprétations
 5. **Présentation** : support pour la soutenance

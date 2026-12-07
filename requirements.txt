@@ -1,10 +1,8 @@
-# Bibliothèques du projet Data Job
-# (les versions exactes seront figées en fin de projet avec : pip freeze > requirements.txt)
-pandas
-numpy
-matplotlib
-seaborn
-scikit-learn
-xgboost
-streamlit
-ipykernel
+# Versions vérifiées dans l’environnement Python 3.12 du projet
+pandas==2.3.3
+numpy==2.5.5
+matplotlib==3.11.2
+scikit-learn==1.9.1
+streamlit==1.68.0
+ipykernel==6.31.0
+nbformat==5.11.1

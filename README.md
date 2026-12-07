@@ -1,89 +1,69 @@
-# Data Job : que révèlent 20 000 réponses sur les métiers de la data ?
+# Data Job — métiers de la data et enquête Kaggle 2020
 
-Analyse de l'enquête Kaggle 2020 pour identifier ce qui distingue les métiers
-de la data (outils, langages, activités), puis tester si l'on peut reconnaître
-un métier à partir de ces pratiques.
+Projet d’analyse des pratiques et outils déclarés par cinq métiers de la data dans l’enquête Kaggle 2020. Le dépôt contient un parcours reproductible, des notebooks pédagogiques et une application Streamlit de découverte et de recommandation exploratoire.
 
-## En une phrase
+## Résultats principaux
 
-**Peut-on, à partir des outils, langages et activités déclarés par les répondants
-à l'enquête Kaggle 2020, distinguer les métiers de la Data et recommander des
-pistes professionnelles pertinentes ?**
+| Modèle | Accuracy | F1 macro | Rappel macro |
+|---|---:|---:|---:|
+| Forêt aléatoire | 0,526 | 0,440 | 0,432 |
+| Régression logistique | 0,458 | 0,435 | 0,469 |
+| Baseline majoritaire | 0,391 | 0,112 | 0,200 |
 
-## Structure du projet
+Évaluation sur une partition stratifiée 70/30, avec une graine fixée à 42. La forêt aléatoire dépasse la baseline en F1 macro, mais les erreurs restent importantes : ces résultats exploratoires ne valident pas un usage opérationnel.
 
-```
-data-job-kaggle-2020/
-├── data/
-│   ├── raw/          # données brutes Kaggle (non versionnées)
-│   └── processed/    # données nettoyées produites par le pipeline
-├── notebooks/        # un notebook par étape, dans l'ordre
-├── src/              # fonctions Python réutilisables
-│   ├── config.py           # chemins, constantes, mappings
-│   ├── preprocessing.py    # pipeline de prétraitement
-│   ├── visualization.py    # graphiques (radar, confusion, etc.)
-│   └── modeling.py         # modèles, baseline, évaluation
-├── app/              # application Streamlit
-│   ├── app.py              # page d'accueil
-│   └── pages/              # pages de l'application
-│       ├── 01_exploration.py
-│       ├── 02_analyse_interactive.py
-│       └── 03_machine_learning.py
-├── reports/
-│   └── figures/      # graphiques exportés
-├── cadrage.md
-├── journal_decisions.md
-└── requirements.txt
-```
+### Répartition des répondants
 
-## Fonctionnalités
+![Nombre de répondants par métier cible](reports/figures/01_repartition_metiers.png)
 
-### Pipeline de prétraitement (`src/preprocessing.py`)
-- Chargement et nettoyage des données brutes
-- Renommage des colonnes (Qxx → noms lisibles)
-- Suppression des colonnes inutiles (pays, genre, +10k valeurs manquantes)
-- Filtrage des 5 métiers cibles (Data Scientist, Data Analyst, Data Engineer,
-  ML Engineer, Research Scientist)
-- Regroupement des tranches d'âge et de salaire
-- Encodage (label → frequency → one-hot)
-- Imputation KNN des valeurs manquantes
+### Matrice de confusion — forêt aléatoire
 
-### Application Streamlit (`app/`)
-- **Exploration** : visualisation étape par étape du prétraitement
-- **Analyse interactive** : radar chart par métier + recommandation
-- **Machine Learning** : entraînement avec baseline, 4 modèles, métriques F1
+![Matrice de confusion du meilleur modèle hors baseline](reports/figures/02_matrice_confusion.png)
 
-### Corrections apportées par rapport à la version initiale
-- ✅ **Data leakage corrigé** : la colonne cible est exclue des features
-- ✅ **Baseline systématique** : comparaison avec la classe majoritaire
-- ✅ **Métriques complètes** : accuracy + F1 macro + recall macro
-- ✅ **Code modulaire** : séparation src/ (logique) / app/ (interface)
-- ✅ **Pipeline reproductible** : un seul point d'entrée pour le prétraitement
+Les figures sont conservées dans [`reports/figures/`](reports/figures/) et régénérées par le script principal.
 
-## Reproduire le projet
+## Données
 
-1. Télécharger `kaggle_survey_2020_responses.csv` sur [Kaggle](https://www.kaggle.com/c/kaggle-survey-2020)
-   et le placer dans `data/raw/`.
-2. Créer un environnement virtuel et installer les dépendances :
+Le CSV Kaggle n’est pas inclus dans le dépôt. Téléchargez l’enquête [Kaggle Survey 2020](https://www.kaggle.com/c/kaggle-survey-2020/overview) et placez le fichier `kaggle_survey_2020_responses.csv` dans `data/raw/`. Le script laisse ce fichier source intact.
 
-```bash
-python -m venv .venv
-.venv\Scripts\activate   # Windows
-pip install -r requirements.txt
+## Installation et exécution
+
+Prérequis : Python 3.12. Depuis la racine du projet, sous Windows :
+
+```powershell
+py -3.12 -m venv .venv-datajob
+.\.venv-datajob\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv-datajob\Scripts\python.exe main.py
 ```
 
-3. Lancer l'application Streamlit :
+Le script écrit les tableaux et figures dans `reports/` et les données préparées dans `data/processed/`.
 
-```bash
-streamlit run app/app.py
+Pour lancer l’application :
+
+```powershell
+.\.venv-datajob\Scripts\python.exe -m streamlit run app/app.py
 ```
 
-4. (Optionnel) Exécuter le pipeline de prétraitement en ligne de commande :
+Pour exécuter les notebooks dans VS Code/Jupyter, installer et sélectionner le noyau du projet :
 
-```bash
-python -m src.preprocessing
+```powershell
+.\.venv-datajob\Scripts\python.exe -m ipykernel install --user --name datajob --display-name "Python (datajob)"
 ```
 
-## Auteur
+## Méthode et limites
 
-Koudjo Jean-Louis ADJEÏ, Data Analyst (certification DataScientest).
+Le métier cible et le salaire sont exclus des variables explicatives. L’imputation et l’encodage sont ajustés dans une pipeline après la séparation train/test afin de limiter les fuites d’information. Les modèles comparés sont une baseline majoritaire, une régression logistique et une forêt aléatoire.
+
+L’enquête date de 2020, repose sur des déclarations et ne représente pas l’ensemble des professionnels. La recommandation est une démonstration exploratoire, pas un conseil d’orientation validé. Les scores reposent sur une seule partition ; une validation croisée et une analyse plus approfondie des erreurs seraient nécessaires avant tout usage opérationnel.
+
+## Organisation du dépôt
+
+- [`main.py`](main.py) : analyse, modélisation et génération des résultats.
+- [`app/`](app/) : application Streamlit.
+- [`Les_parties/`](Les_parties/) : cinq notebooks pédagogiques.
+- [`data/raw/`](data/raw/) : données Kaggle locales, non versionnées.
+- [`data/processed/`](data/processed/) : données préparées par le script.
+- [`reports/`](reports/) : résultats tabulaires et figures.
+- [`docs/`](docs/) : cadrage, décisions, guide de reprise et [rapport détaillé](docs/rapport_projet.md).
+
+Les dépendances Python sont listées dans [`requirements.txt`](requirements.txt).
