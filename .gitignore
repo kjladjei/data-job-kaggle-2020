@@ -1,5 +1,6 @@
 # Environnement Python
 .venv/
+.venv-datajob/
 __pycache__/
 *.pyc
 
@@ -16,3 +17,10 @@ Thumbs.db
 
 # Matériel de cours personnel (non publié)
 _apprentissage/
+
+# Dossiers de développement (non essentiels pour le portfolio)
+app/
+Les_parties/
+docs/cadrage.md
+docs/guide_reprise_projet_data_job.md
+docs/journal_decisions.md
